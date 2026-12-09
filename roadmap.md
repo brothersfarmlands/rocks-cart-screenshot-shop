@@ -5,3 +5,8 @@
 - [x] Inspect the ZIP contents and provide it for Lovable's project import.
 - [x] Keep `/website` in the current app while preparing the standalone package.
 - [x] Remove `/website` from this mobile app project after the separate website project is working.
+
+# Fresh Vegetables catalogue update
+
+- [x] Add the 14 requested vegetables with individual photos and bilingual search names.
+- [x] Verify category placement, search, and adding a new vegetable to the cart.

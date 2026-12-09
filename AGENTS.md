@@ -35,3 +35,4 @@ use the editor.
 - Cart price rules (delivery fee, free-delivery threshold, coupons) live only in `src/lib/pricing.ts` and are covered by `pricing.test.ts`; screens must call these helpers instead of recomputing totals.
 - Reusable UI pieces live in `src/components/rc/`; screens compose them so the design maps cleanly onto a later Flutter build.
 - The app renders inside a 430px phone-width column (`AppFrame`); fixed bars use `max-w-[430px]` centred so desktop reviewers see the true mobile layout.
+- Product image lookup supports CDN asset pointers alongside existing bundled WebP files so catalogue additions do not require migrating older photos.

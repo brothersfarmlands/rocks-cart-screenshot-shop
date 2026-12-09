@@ -27,11 +27,45 @@ describe("bilingual product search", () => {
   });
 });
 
-it("vegetables holds the 8 original + 49 new veg; the 25 new fruits sit under Fruits", () => {
-  expect(productsByCategory("vegetables")).toHaveLength(57);
+it("vegetables holds the 57 existing + 14 new veg; the 25 new fruits sit under Fruits", () => {
+  expect(productsByCategory("vegetables")).toHaveLength(71);
   expect(productsByCategory("fruits")).toHaveLength(32);
   expect(productsByCategory("vegetables").every((p) => p.image)).toBe(true);
   expect(productsByCategory("fruits").every((p) => p.image)).toBe(true);
+});
+
+describe("14 additional fresh vegetables", () => {
+  const cases: [string, string, string[]][] = [
+    ["freshtamarind", "Imli (Fresh Tamarind)", ["Imli", "Fresh Tamarind"]],
+    ["bathua", "Bathua (Lamb's Quarters)", ["Bathua", "Lamb's Quarters"]],
+    ["moringaleaves", "Moringa Leaves (Sehjan Ke Patte)", ["Moringa Leaves", "Sehjan Ke Patte", "Sahjan Ke Patte"]],
+    ["radishleaves", "Radish Leaves (Muli Ke Patte)", ["Radish Leaves", "Muli Ke Patte", "Mooli Ke Patte"]],
+    ["chanasaag", "Chana Saag (Chickpea Greens)", ["Chana Saag", "Chickpea Greens"]],
+    ["pumpkin", "Pumpkin (Kaddu / Kashi Phal)", ["Pumpkin", "Kaddu", "Kashi Phal"]],
+    ["kakdi", "Kakdi (Indian Cucumber)", ["Kakdi", "Indian Cucumber"]],
+    ["turnip", "Turnip (Shalgam)", ["Turnip", "Shalgam"]],
+    ["redcabbage", "Red Cabbage (Lal Gobhi)", ["Red Cabbage", "Lal Gobhi"]],
+    ["kohlrabi", "Kohlrabi (Ganth Gobhi)", ["Kohlrabi", "Ganth Gobhi"]],
+    ["freshredchilli", "Fresh Red Chilli (Lal Mirch)", ["Fresh Red Chilli", "Lal Mirch"]],
+    ["ridgegourd", "Ridge Gourd (Torai)", ["Ridge Gourd", "Torai"]],
+    ["radishpods", "Radish Pods (Segni / Mooli Ki Phali)", ["Radish Pods", "Segni", "Mooli Ki Phali"]],
+    ["greenpeanuts", "Fresh Green Peanuts (Mong Phali)", ["Fresh Green Peanuts", "Mong Phali", "Moongphali"]],
+  ];
+  for (const [id, name, queries] of cases) {
+    it(`adds ${name} once, only in Vegetables, searchable by both names`, () => {
+      const matches = productsByCategory("vegetables").filter((p) => p.id === id);
+      expect(matches).toHaveLength(1);
+      expect(matches[0]?.name).toBe(name);
+      expect(matches[0]?.image).toBeTruthy();
+      for (const slug of ["fruits", "pulses", "rice"] as const) {
+        expect(productsByCategory(slug).some((p) => p.id === id)).toBe(false);
+      }
+      for (const q of queries) expect(top(q)).toContain(name);
+    });
+  }
+  it("gives every added vegetable a separate photo", () => {
+    expect(new Set(cases.map(([id]) => getProduct(id)?.image)).size).toBe(14);
+  });
 });
 
 describe("new pulses and the separate Rice category", () => {

@@ -12,7 +12,13 @@ const productImages = import.meta.glob("../assets/products/*.webp", {
   import: "default",
 }) as Record<string, string>;
 
-const img = (key: string) => productImages[`../assets/products/${key}.webp`] ?? "";
+const productImageAssets = import.meta.glob("../assets/products/*.webp.asset.json", {
+  eager: true,
+  import: "default",
+}) as Record<string, { url: string }>;
+
+const img = (key: string) => productImageAssets[`../assets/products/${key}.webp.asset.json`]?.url
+  ?? productImages[`../assets/products/${key}.webp`] ?? "";
 
 export type CategorySlug = "vegetables" | "fruits" | "pulses" | "rice";
 
@@ -150,6 +156,20 @@ const newVegetables: Product[] = [
   veg("lotusstem", "Lotus Stem Cut (Kamal Kakdi)", "Kamal Kakdi", [pcs("250 g", 60, 78), pcs("500 g", 115, 155)], ["kamal kakri", "bhen", "nadru", "lotus root"], "Kashmir", "4–5 days", "Cleaned lotus stem pieces for nadru yakhni, kofta and chips."),
   veg("rawbanana", "Raw Banana (Kacha Kela)", "Kacha Kela", [pcs("4 pcs", 30, 40), pcs("8 pcs", 56, 80)], ["kela", "kachcha kela", "plantain"], "Kerala", "4–6 days", "Firm green bananas for kele ki sabzi, chips and kofta."),
   veg("ashgourd", "Ash Gourd (Safed Petha)", "Safed Petha", [pcs("1 kg (cut)", 40, 52)], ["petha", "kumhra", "winter melon", "white pumpkin"], "Local farms", "7–10 days", "Mild ash gourd for petha sweet, sambar and healthy juices."),
+  veg("freshtamarind", "Imli (Fresh Tamarind)", "Imli", [pcs("250 g", 45, 58), pcs("500 g", 85, 110)], ["tamarind", "fresh imli", "imli"], "Local farms", "5–7 days", "Fresh tamarind pods with tangy pulp for chutneys, rasam and curries."),
+  veg("bathua", "Bathua (Lamb's Quarters)", "Bathua", [pcs("1 bunch (250 g)", 25, 32), pcs("500 g", 45, 60)], ["lambs quarters", "lamb's quarters", "chenopodium", "bathua saag"], "Local farms", "2–3 days", "Tender bathua greens for winter saag, parathas and bathua raita."),
+  veg("moringaleaves", "Moringa Leaves (Sehjan Ke Patte)", "Sehjan Ke Patte", [pcs("1 bunch (100 g)", 25, 32), pcs("250 g", 55, 70)], ["sahjan ke patte", "sehjan", "drumstick leaves", "moringa greens"], "Local farms", "2–3 days", "Fresh moringa leaf sprigs for dal, stir-fries and traditional leafy vegetable dishes."),
+  veg("radishleaves", "Radish Leaves (Muli Ke Patte)", "Muli Ke Patte", [pcs("1 bunch (250 g)", 20, 28), pcs("500 g", 38, 52)], ["mooli ke patte", "radish greens", "muli leaves"], "Local farms", "2–3 days", "Fresh radish greens for saag, stir-fries and mooli leaf parathas."),
+  veg("chanasaag", "Chana Saag (Chickpea Greens)", "Chana Saag", [pcs("1 bunch (250 g)", 30, 40), pcs("500 g", 55, 75)], ["chane ka saag", "chana greens", "chickpea leaves"], "Local farms", "2–3 days", "Tender chickpea greens with a gently tangy flavour for seasonal saag and sabzi."),
+  veg("pumpkin", "Pumpkin (Kaddu / Kashi Phal)", "Kaddu / Kashi Phal", [pcs("500 g (cut)", 25, 32), pcs("1 kg (cut)", 45, 58)], ["kaddu", "kashi phal", "kashiphal", "sitaphal pumpkin"], "Local farms", "3–4 days", "Fresh cut pumpkin with orange flesh for kaddu sabzi, soups and halwa."),
+  veg("kakdi", "Kakdi (Indian Cucumber)", "Kakdi", kgVariants(60, 78), ["kakri", "kakadi", "indian cucumber", "long melon"], "Local farms", "4–5 days", "Long, slender Indian cucumbers with a crisp bite for salads, raita and snacking."),
+  veg("turnip", "Turnip (Shalgam)", "Shalgam", kgVariants(50, 65), ["shalgam", "shaljam", "turnips"], "Local farms", "7–10 days", "Fresh white and purple turnips for shalgam sabzi, soups and winter pickles."),
+  veg("redcabbage", "Red Cabbage (Lal Gobhi)", "Lal Gobhi", [pcs("1 pc (500–800 g)", 65, 85)], ["lal gobi", "purple cabbage", "red cabbage"], "Local farms", "7–10 days", "Crisp purple-red cabbage with tightly layered leaves for salads, slaw and stir-fries."),
+  veg("kohlrabi", "Kohlrabi (Ganth Gobhi)", "Ganth Gobhi", kgVariants(70, 90), ["ganth gobi", "knol khol", "knolkhol", "german turnip"], "Local farms", "5–7 days", "Tender green kohlrabi bulbs for crunchy salads, curries and traditional knol khol dishes."),
+  veg("freshredchilli", "Fresh Red Chilli (Lal Mirch)", "Lal Mirch", [pcs("100 g", 20, 28), pcs("250 g", 45, 60)], ["red chili", "red chillies", "lal mirchi", "fresh lal mirch"], "Local farms", "5–7 days", "Fresh ripe red chillies for spicy chutneys, pickles and colourful tadka."),
+  veg("ridgegourd", "Ridge Gourd (Torai)", "Torai", kgVariants(60, 78), ["turai", "tori", "ridged gourd", "luffa", "beerakaya"], "Local farms", "3–4 days", "Fresh ridge gourds with firm ridged skin and tender flesh for light sabzi and dal."),
+  veg("radishpods", "Radish Pods (Segni / Mooli Ki Phali)", "Segni / Mooli Ki Phali", kgVariants(80, 100), ["segni", "sengri", "singri", "muli ki phali", "mogri", "radish seed pods"], "Local farms", "3–4 days", "Tender green radish pods with a peppery bite for seasonal sabzi, salads and pickles."),
+  veg("greenpeanuts", "Fresh Green Peanuts (Mong Phali)", "Mong Phali", [pcs("500 g", 55, 70), pcs("1 kg", 105, 135)], ["moong phali", "moongphali", "mungfali", "groundnuts", "raw peanuts", "fresh peanuts"], "Local farms", "3–5 days", "Fresh raw peanuts in their shells, ready for boiling or cooking. Contains peanuts."),
 ];
 
 // Fruits catalogue extension. Same card format as the vegetables: `name` shows
