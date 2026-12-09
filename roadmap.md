@@ -10,3 +10,8 @@
 
 - [x] Add the 14 requested vegetables with individual photos and bilingual search names.
 - [x] Verify category placement, search, and adding a new vegetable to the cart.
+
+# Fruits catalogue update
+
+- [ ] Add eight requested fruits with individual photos and searchable alternate names.
+- [ ] Verify Fruits placement, search, photo loading, and adding a new fruit to the cart.

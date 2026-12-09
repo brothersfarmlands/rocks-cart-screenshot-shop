@@ -29,9 +29,37 @@ describe("bilingual product search", () => {
 
 it("vegetables holds the 57 existing + 14 new veg; the 25 new fruits sit under Fruits", () => {
   expect(productsByCategory("vegetables")).toHaveLength(71);
-  expect(productsByCategory("fruits")).toHaveLength(32);
+  expect(productsByCategory("fruits")).toHaveLength(40);
   expect(productsByCategory("vegetables").every((p) => p.image)).toBe(true);
   expect(productsByCategory("fruits").every((p) => p.image)).toBe(true);
+});
+
+describe("eight additional fruits", () => {
+  const cases: [string, string, string[]][] = [
+    ["kinnow", "Kinnow (Indian Mandarin Orange)", ["Kinnow", "Indian Mandarin Orange", "kinnu"]],
+    ["ber", "Ber (Indian Jujube)", ["Ber", "Indian Jujube"]],
+    ["jamun", "Jamun (Java Plum)", ["Jamun", "Java Plum"]],
+    ["blueberry", "Blueberry", ["Blueberry", "BLUEBERRIES"]],
+    ["blackberry", "Blackberry", ["Blackberry", "blackberries"]],
+    ["cranberry", "Cranberry", ["Cranberry", "cranberries"]],
+    ["longan", "Logan Fruit (Longan / Dragon's Eye Fruit)", ["Logan", "Longan", "Dragon's Eye Fruit", "dragons eye"]],
+    ["maltaorange", "Malta Orange (Malta Variety Orange)", ["Malta Orange", "Malta Variety Orange"]],
+  ];
+  for (const [id, name, queries] of cases) {
+    it(`adds ${name} once, only in Fruits, searchable by alternate names`, () => {
+      const matches = productsByCategory("fruits").filter((p) => p.id === id);
+      expect(matches).toHaveLength(1);
+      expect(matches[0]?.name).toBe(name);
+      expect(matches[0]?.image).toBeTruthy();
+      for (const slug of ["vegetables", "pulses", "rice"] as const) {
+        expect(productsByCategory(slug).some((p) => p.id === id)).toBe(false);
+      }
+      for (const q of queries) expect(top(q)).toContain(name);
+    });
+  }
+  it("provides eight separate fruit photos", () => {
+    expect(new Set(cases.map(([id]) => getProduct(id)?.image)).size).toBe(8);
+  });
 });
 
 describe("14 additional fresh vegetables", () => {

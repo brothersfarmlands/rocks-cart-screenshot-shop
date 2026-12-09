@@ -210,6 +210,14 @@ const newFruits: Product[] = [
   fruit("litchi", "Lychee (Litchi)", "Litchi", [pcs("500 g", 120, 150), pcs("1 kg", 230, 300)], ["lichi", "lychee", "leechi"], "Muzaffarpur, Bihar", "2–3 days", "Juicy, floral Shahi litchis from Muzaffarpur."),
   fruit("anjeer", "Fig (Anjeer)", "Anjeer", [pcs("250 g", 120, 150)], ["anjir", "fig"], "Pune, Maharashtra", "2–3 days", "Fresh, honey-sweet figs with jammy pink centres."),
   fruit("strawberry", "Strawberry", "Strawberry", [pcs("1 box (200 g)", 99, 125), pcs("2 boxes", 189, 250)], ["strawberries", "stroberi"], "Mahabaleshwar, Maharashtra", "2–3 days", "Sweet, juicy Mahabaleshwar strawberries."),
+  fruit("kinnow", "Kinnow (Indian Mandarin Orange)", "Kinnow", kgVariants(80, 100), ["kinnu", "kinu", "mandarin", "santra"], "Punjab", "7–10 days", "Juicy, sweet-tangy Kinnow mandarins for fresh juice, fruit salads and everyday snacking."),
+  fruit("ber", "Ber (Indian Jujube)", "Ber", kgVariants(100, 125), ["jujube", "bor", "indian ber"], "Rajasthan", "4–5 days", "Fresh, crisp Indian jujubes with a sweet-tangy bite. Enjoy on their own or with a pinch of chaat masala."),
+  fruit("jamun", "Jamun (Java Plum)", "Jamun", [pcs("250 g", 65, 85), pcs("500 g", 125, 165)], ["java plum", "jambul", "black plum", "jambolan"], "Maharashtra", "2–3 days", "Deep purple, juicy jamun with a distinctive sweet-tart flavour for seasonal snacking and fresh drinks."),
+  fruit("blueberry", "Blueberry", "Blueberry", [pcs("125 g", 199, 249), pcs("250 g", 389, 498)], ["blueberries", "blue berry"], "Imported", "4–5 days", "Fresh, plump blueberries with a gently sweet flavour for breakfast bowls, smoothies and desserts."),
+  fruit("blackberry", "Blackberry", "Blackberry", [pcs("125 g", 229, 289), pcs("250 g", 449, 578)], ["blackberries", "black berry"], "Imported", "2–3 days", "Juicy, sweet-tart blackberries for snacking, yogurt bowls and homemade berry desserts."),
+  fruit("cranberry", "Cranberry", "Cranberry", [pcs("125 g", 249, 310), pcs("250 g", 489, 620)], ["cranberries", "cran berry", "fresh cranberry"], "Imported", "7–10 days", "Fresh, tart red cranberries for sauces, chutneys, baking and refreshing fruit drinks."),
+  fruit("longan", "Logan Fruit (Longan / Dragon's Eye Fruit)", "Longan", [pcs("250 g", 149, 189), pcs("500 g", 289, 378)], ["logan", "longan", "dragon eye", "dragon's eye", "dragons eye", "dimocarpus longan"], "Imported", "4–5 days", "Sweet, fragrant longan with a thin brown shell and translucent white flesh. Peel and remove the seed before eating."),
+  fruit("maltaorange", "Malta Orange (Malta Variety Orange)", "Malta", kgVariants(100, 130), ["malta", "malta santra", "sweet orange", "pahadi orange"], "Uttarakhand", "7–10 days", "Juicy Malta oranges from the Himalayan foothills, with a refreshing sweet-tangy flavour for juice and snacking."),
 ];
 
 // Pulses and rice catalogue extension. Pantry items share the same Product
