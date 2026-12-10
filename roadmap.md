@@ -65,3 +65,8 @@
 # Add items after ordering
 
 - [x] "Forgot to add something?" on the order confirmation page: add items at no extra fee for 30 minutes after ordering.
+
+# Flutter app
+
+- [x] Full Flutter app (Android + iPhone) for every screen with the same sample data, delivered as a ZIP in Files.
+- [ ] Build and run it on a real Android phone and iPhone – needs the user's or their developer's computer (iPhone needs a Mac).
