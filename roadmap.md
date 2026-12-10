@@ -53,3 +53,7 @@
 # WhatsApp notifications choice
 
 - [x] Checkbox on the login screen (and a switch in Notification Preferences) to receive notifications on WhatsApp; saved choice only, no messages are sent in this prototype.
+
+# Other types on the product page
+
+- [x] Show other types of the same item (e.g. tomatoes) on each product page.

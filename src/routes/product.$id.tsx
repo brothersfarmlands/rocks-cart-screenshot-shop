@@ -11,8 +11,9 @@ import { QuantityStepper } from "@/components/rc/QuantityStepper";
 import { SectionHeader } from "@/components/rc/SectionHeader";
 import { BackButton } from "@/components/rc/TopBar";
 import { WishlistButton } from "@/components/rc/WishlistButton";
-import { discountPercent, getCategory, getProduct, productsByCategory } from "@/lib/data";
+import { discountPercent, getCategory, getProduct, productsByCategory, type Product } from "@/lib/data";
 import { formatINR } from "@/lib/pricing";
+import { getVarieties } from "@/lib/varieties";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,11 @@ export const Route = createFileRoute("/product/$id")({
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
+  // Keyed so the chosen pack and quantity reset when moving to another product.
+  return <ProductView key={product.id} product={product} />;
+}
+
+function ProductView({ product }: { product: Product }) {
   const navigate = useNavigate();
   const { getQty, setQty } = useStore();
   const [vi, setVi] = useState(defaultVariantIndex(product));
@@ -46,7 +52,9 @@ function ProductPage() {
   const v = product.variants[vi]!;
   const inCart = getQty(product.id, vi);
   const category = getCategory(product.category)!;
-  const related = productsByCategory(product.category).filter((p) => p.id !== product.id);
+  const varieties = getVarieties(product.id);
+  const varietyIds = new Set(varieties.products.map((p) => p.id));
+  const related = productsByCategory(product.category).filter((p) => p.id !== product.id && !varietyIds.has(p.id));
 
   const add = () => {
     setQty(product.id, vi, inCart + qty);
@@ -123,6 +131,13 @@ function ProductPage() {
             ))}
           </div>
         </section>
+
+        {varieties.products.length > 0 && (
+          <section className="-mx-4">
+            <SectionHeader title={`More types of ${varieties.name}`} subtitle="Compare and pick the one you need" />
+            <ProductRail products={varieties.products} />
+          </section>
+        )}
 
         <section className="rounded-2xl bg-card p-4 shadow-card">
           <h2 className="text-sm font-extrabold text-primary">About this product</h2>
