@@ -13,5 +13,5 @@
 
 # Fruits catalogue update
 
-- [ ] Add eight requested fruits with individual photos and searchable alternate names.
-- [ ] Verify Fruits placement, search, photo loading, and adding a new fruit to the cart.
+- [x] Add eight requested fruits with individual photos and searchable alternate names.
+- [x] Verify Fruits placement, search, photo loading, and adding a new fruit to the cart.
