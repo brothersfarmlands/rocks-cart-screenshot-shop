@@ -3,7 +3,7 @@ import { ProductCard } from "./ProductCard";
 
 export function ProductRail({ products }: { products: Product[] }) {
   return (
-    <div className="no-scrollbar flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+    <div className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} className="w-[150px] shrink-0 snap-start" />
       ))}
