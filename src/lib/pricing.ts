@@ -29,16 +29,26 @@ export const couponDiscount = (coupon: Coupon | undefined, subtotal: number) => 
   return coupon.maxDiscount ? Math.min(pct, coupon.maxDiscount) : pct;
 };
 
+// After an order is placed the customer may add forgotten items to it, with no extra delivery fee.
+export const ADD_ITEMS_WINDOW_MINUTES = 30;
+
+/** Milliseconds left to add items to an order placed at `placedAt`; 0 once the window has closed. */
+export const addItemsMsLeft = (placedAt: string, now: number = Date.now()) =>
+  Math.max(0, new Date(placedAt).getTime() + ADD_ITEMS_WINDOW_MINUTES * 60_000 - now);
+
+export const canAddItems = (order: { date: string; status: string }, now: number = Date.now()) =>
+  order.status !== "delivered" && order.status !== "cancelled" && addItemsMsLeft(order.date, now) > 0;
+
 export interface BillLine {
   price: number;
   mrp: number;
   qty: number;
 }
 
-export const computeBill = (lines: BillLine[], coupon?: Coupon) => {
+export const computeBill = (lines: BillLine[], coupon?: Coupon, opts: { freeDelivery?: boolean } = {}) => {
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
   const mrpTotal = lines.reduce((s, l) => s + l.mrp * l.qty, 0);
-  const delivery = deliveryFee(subtotal);
+  const delivery = opts.freeDelivery ? 0 : deliveryFee(subtotal);
   const discount = couponDiscount(coupon, subtotal);
   return {
     subtotal,

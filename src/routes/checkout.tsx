@@ -1,7 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Banknote, CreditCard, Plus, ShieldCheck, Smartphone, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { AddingToOrderNotice } from "@/components/rc/AddItemsCard";
 import { AddressCard } from "@/components/rc/AddressCard";
 import { AddressFormSheet } from "@/components/rc/AddressFormSheet";
 import { BillSummary } from "@/components/rc/BillSummary";
@@ -19,7 +21,7 @@ export const Route = createFileRoute("/checkout")({
 
 function Checkout() {
   const navigate = useNavigate();
-  const { cartLines, bill, couponCode, addresses, selectedAddress, selectAddress, payments, placeOrder } = useStore();
+  const { cartLines, bill, couponCode, addresses, selectedAddress, selectAddress, payments, placeOrder, addOnOrder } = useStore();
   const [addOpen, setAddOpen] = useState(false);
   const [placing, setPlacing] = useState(false);
 
@@ -35,12 +37,14 @@ function Checkout() {
   }, [cartLines.length, placing, navigate]);
 
   const place = () => {
-    if (!selectedAddress) return setAddOpen(true);
+    const adding = !!addOnOrder;
+    if (!adding && !selectedAddress) return setAddOpen(true);
     setPlacing(true);
     const opt = options.find((o) => o.id === payment)!;
     const label = opt.id === "cod" ? "Cash on Delivery" : `${opt.label}${opt.detail && opt.id !== "newupi" ? ` · ${opt.detail}` : ""}`;
     window.setTimeout(() => {
       const id = placeOrder(label);
+      if (adding) toast.success(`Items added to order #${id}`);
       navigate({ to: "/order-success/$id", params: { id }, replace: true });
     }, 900);
   };
@@ -49,7 +53,8 @@ function Checkout() {
     <Page nav={false} cartBar={false} className="pb-32">
       <TopBar title="Checkout" subtitle={`${bill.itemCount} items · ${formatINR(bill.total)}`} fallback="/cart" />
       <div className="space-y-6 px-4">
-        <section>
+        <AddingToOrderNotice />
+        <section className={addOnOrder ? "hidden" : undefined}>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-base font-extrabold text-primary">Delivery address</h2>
             <button type="button" onClick={() => setAddOpen(true)} className="flex items-center gap-1 text-sm font-bold text-leaf">
@@ -126,7 +131,7 @@ function Checkout() {
             <span className="block text-base">{formatINR(bill.total)}</span>
             <span className="block text-[10px] font-semibold opacity-75">PAYABLE</span>
           </span>
-          <span>{placing ? "Placing order…" : "Place Order"}</span>
+          <span>{placing ? (addOnOrder ? "Adding items…" : "Placing order…") : addOnOrder ? "Add to Order" : "Place Order"}</span>
         </Button>
       </div>
 

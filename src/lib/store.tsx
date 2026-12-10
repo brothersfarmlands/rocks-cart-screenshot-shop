@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getProduct } from "./data";
-import { computeBill, findCoupon, type Coupon } from "./pricing";
+import { computeBill, findCoupon, type Coupon, canAddItems } from "./pricing";
 import { resolveTheme, type Theme } from "./theme";
 
 export interface CartItem {
@@ -76,6 +76,8 @@ interface PersistedState {
   cart: CartItem[];
   wishlist: string[];
   couponCode: string | null;
+  /** Order the cart is being added to, while its add-items window is open. */
+  addToOrderId: string | null;
   addresses: Address[];
   selectedAddressId: string | null;
   orders: Order[];
@@ -96,6 +98,7 @@ const initialState: PersistedState = {
   cart: [],
   wishlist: ["mango", "rajma", "pomegranate"],
   couponCode: null,
+  addToOrderId: null,
   addresses: [
     {
       id: "a1", label: "Home", name: "Rahul Aggarwal", mobile: "98765 43210", house: "B-204, Green Valley Apartments",
@@ -212,9 +215,15 @@ function useStoreState() {
   );
 
   const coupon: Coupon | undefined = state.couponCode ? findCoupon(state.couponCode) : undefined;
+  const billLines = useMemo(() => cartLines.map((l) => ({ price: l.variant.price, mrp: l.variant.mrp, qty: l.qty })), [cartLines]);
+
+  // Add-to-order mode: the cart joins an order placed in the last half hour, with no delivery fee and no coupon.
+  const addOnCandidate = state.addToOrderId ? state.orders.find((o) => o.id === state.addToOrderId) : undefined;
+  const addOnOrder = addOnCandidate && canAddItems(addOnCandidate) ? addOnCandidate : undefined;
+
   const bill = useMemo(
-    () => computeBill(cartLines.map((l) => ({ price: l.variant.price, mrp: l.variant.mrp, qty: l.qty })), coupon),
-    [cartLines, coupon],
+    () => computeBill(billLines, addOnOrder ? undefined : coupon, { freeDelivery: !!addOnOrder }),
+    [billLines, coupon, addOnOrder],
   );
 
   const defaultAddress = state.addresses.find((a) => a.isDefault) ?? state.addresses[0];
@@ -226,6 +235,7 @@ function useStoreState() {
     cartLines,
     bill,
     coupon,
+    addOnOrder,
     defaultAddress,
     selectedAddress,
     getQty,
@@ -265,23 +275,48 @@ function useStoreState() {
 
     // Orders
     placeOrder: (payment: string) => {
+      // Inside the add-items window the cart joins the earlier order instead of creating a new one.
+      const target = addOnOrder && canAddItems(addOnOrder) ? addOnOrder : undefined;
+      if (target) {
+        const items = [...target.items];
+        for (const l of cartLines) {
+          const i = items.findIndex((it) => it.productId === l.productId && it.variantIndex === l.variantIndex);
+          const existing = i >= 0 ? items[i] : undefined;
+          if (existing) items[i] = { ...existing, qty: existing.qty + l.qty };
+          else items.push({ productId: l.productId, variantIndex: l.variantIndex, qty: l.qty, price: l.variant.price });
+        }
+        update((s) => ({
+          ...s,
+          cart: [],
+          couponCode: null,
+          addToOrderId: null,
+          orders: s.orders.map((o) =>
+            o.id === target.id ? { ...o, items, subtotal: o.subtotal + bill.subtotal, total: o.total + bill.total } : o,
+          ),
+        }));
+        return target.id;
+      }
+      // The window closed while the cart was open: charge it as a normal order.
+      const finalBill = addOnOrder ? computeBill(billLines, coupon) : bill;
       const id = `RC${Math.floor(10500 + Math.random() * 8999)}`;
       const addr = selectedAddress;
       const order: Order = {
         id,
         date: new Date().toISOString(),
         items: cartLines.map((l) => ({ productId: l.productId, variantIndex: l.variantIndex, qty: l.qty, price: l.variant.price })),
-        subtotal: bill.subtotal,
-        delivery: bill.delivery,
-        discount: bill.discount,
-        total: bill.total,
+        subtotal: finalBill.subtotal,
+        delivery: finalBill.delivery,
+        discount: finalBill.discount,
+        total: finalBill.total,
         status: "placed",
         address: addr ? `${addr.label} · ${addr.street}` : "—",
         payment,
       };
-      update((s) => ({ ...s, orders: [order, ...s.orders], cart: [], couponCode: null }));
+      update((s) => ({ ...s, orders: [order, ...s.orders], cart: [], couponCode: null, addToOrderId: null }));
       return id;
     },
+    startAddItems: (orderId: string) => update((s) => ({ ...s, addToOrderId: orderId, couponCode: null })),
+    stopAddItems: () => update((s) => ({ ...s, addToOrderId: null })),
     reorder: (order: Order) =>
       update((s) => {
         const cart = [...s.cart];

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { AddingToOrderNotice } from "@/components/rc/AddItemsCard";
 import { BillSummary } from "@/components/rc/BillSummary";
 import { EmptyState } from "@/components/rc/EmptyState";
 import { Page } from "@/components/rc/Page";
@@ -15,6 +16,7 @@ import { TopBar } from "@/components/rc/TopBar";
 import { productsByTag } from "@/lib/data";
 import { couponDiscount, coupons, findCoupon, FREE_DELIVERY_MIN, formatINR } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cart")({
@@ -24,7 +26,7 @@ export const Route = createFileRoute("/cart")({
 
 function Cart() {
   const navigate = useNavigate();
-  const { cartLines, bill, setQty, couponCode, coupon, applyCoupon, clearCart } = useStore();
+  const { cartLines, bill, setQty, couponCode, coupon, applyCoupon, clearCart, addOnOrder } = useStore();
   const [couponOpen, setCouponOpen] = useState(false);
   const [code, setCode] = useState("");
 
@@ -66,7 +68,8 @@ function Cart() {
         }
       />
       <div className="space-y-4 px-4">
-        <div className="rounded-2xl bg-secondary px-4 py-3">
+        <AddingToOrderNotice />
+        <div className={cn("rounded-2xl bg-secondary px-4 py-3", addOnOrder && "hidden")}>
           <p className="flex items-center gap-2 text-sm font-semibold text-primary">
             <Truck className="h-5 w-5 shrink-0" />
             {toFree > 0 ? <span>Add <b>{formatINR(toFree)}</b> more for FREE delivery</span> : <span><b>Yay!</b> You've unlocked FREE delivery</span>}
@@ -104,7 +107,7 @@ function Cart() {
           ))}
         </section>
 
-        {coupon && bill.discount === 0 && (
+        {!addOnOrder && coupon && bill.discount === 0 && (
           <p className="rounded-xl bg-sun-soft px-3 py-2 text-xs font-semibold text-sun-foreground">
             {coupon.code} needs a minimum order of {formatINR(coupon.minOrder)}. Add more items to use it.
           </p>
@@ -112,7 +115,7 @@ function Cart() {
         <button
           type="button"
           onClick={() => setCouponOpen(true)}
-          className="flex w-full items-center gap-3 rounded-2xl border-2 border-dashed border-leaf/50 bg-card p-4 text-left shadow-card"
+          className={cn("flex w-full items-center gap-3 rounded-2xl border-2 border-dashed border-leaf/50 bg-card p-4 text-left shadow-card", addOnOrder && "hidden")}
         >
           <TicketPercent className="h-6 w-6 shrink-0 text-leaf" />
           <span className="min-w-0 flex-1">

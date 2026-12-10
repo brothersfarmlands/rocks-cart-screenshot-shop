@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AddItemsCard } from "@/components/rc/AddItemsCard";
 import { formatINR } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
 import { pageHead } from "@/lib/seo";
@@ -44,6 +45,7 @@ function OrderSuccess() {
             <div className="flex justify-between border-t border-dashed border-border pt-2"><span className="font-bold text-primary">Total paid</span><span className="font-display font-extrabold text-primary">{formatINR(order.total)}</span></div>
           </div>
         )}
+        {order && <AddItemsCard order={order} />}
         <div className="mt-auto space-y-3">
           <Button variant="brand" size="xl" className="w-full" asChild>
             <Link to="/track/$id" params={{ id }}>Track Order</Link>

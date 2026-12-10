@@ -61,3 +61,7 @@
 # Chatbot
 
 - [x] Chat assistant screen with ready-made answers (orders, delivery, offers, refunds, payments, products), opened from Home, Profile and Help.
+
+# Add items after ordering
+
+- [x] "Forgot to add something?" on the order confirmation page: add items at no extra fee for 30 minutes after ordering.
