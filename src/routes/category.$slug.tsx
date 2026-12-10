@@ -103,7 +103,7 @@ function CategoryPage() {
                 params={{ slug: category.slug }}
                 search={s.id ? { sub: s.id } : {}}
                 replace
-                aria-current={on ? "true" : undefined}
+                activeOptions={{ exact: true, includeSearch: true }}
                 className={cn(
                   "relative flex flex-col items-center gap-1.5 px-1.5 py-3 text-center text-[11px] leading-tight transition",
                   on ? "bg-leaf-soft font-extrabold text-primary" : "font-semibold text-muted-foreground",
