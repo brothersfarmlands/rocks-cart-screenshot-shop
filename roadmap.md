@@ -42,3 +42,10 @@
 
 - [x] Add a video slide to the banner slider on Home and My Deals, with sound and pause controls.
 - [ ] Use a dummy clip for now; swap in the customer's real video when they provide it.
+
+# Reference design and sub-categories
+
+- [x] Category screen: side list of sub-categories with the product grid beside it.
+- [x] Product cards and Home category tabs in the reference style.
+- [x] Verify sub-category switching, adding to cart and both themes.
+- [x] Use the user's sub-category names: Seasonal, Leafy & Herbs, Premium & Exotic, plus everyday groups.

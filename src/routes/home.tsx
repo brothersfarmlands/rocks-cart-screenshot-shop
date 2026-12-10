@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bell, ChevronDown, Flame, Leaf, Search, Sparkles, Tag, Truck, Zap } from "lucide-react";
 import { BannerCarousel } from "@/components/rc/BannerCarousel";
-import { CategoryTile } from "@/components/rc/CategoryCard";
+import { CategoryTabs } from "@/components/rc/CategoryTabs";
 import { Logo } from "@/components/rc/Logo";
 import { Page } from "@/components/rc/Page";
 import { ProductGrid, ProductRail } from "@/components/rc/ProductRail";
@@ -58,13 +58,7 @@ function Home() {
 
         <section>
           <SectionHeader title="Shop by Category" action={{ label: "All", to: "/categories" }} />
-          <div className="no-scrollbar flex snap-x gap-3 overflow-x-auto px-4 pb-1">
-            {categories.map((c) => (
-              <div key={c.slug} className="w-[calc((100%-1.5rem)/3)] shrink-0 snap-start">
-                <CategoryTile category={c} />
-              </div>
-            ))}
-          </div>
+          <CategoryTabs categories={categories} />
         </section>
 
         <div className="mx-4 flex items-center gap-3 rounded-2xl bg-secondary px-4 py-3">
