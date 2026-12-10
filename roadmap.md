@@ -35,4 +35,5 @@
 # My Deals tab
 
 - [x] Replace the bottom Wishlist tab with My Deals while preserving Profile access to Wishlist.
-- [x] Show existing promotions, coupons and all discounted products, and verify navigation and shopping in both themes.
+- [x] Show existing promotions, coupons and delivery offers only, without product listings or a cart bar.
+- [x] Verify the offers-only page and coupon copying in both themes.

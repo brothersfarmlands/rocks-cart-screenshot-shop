@@ -6,23 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Page } from "@/components/rc/Page";
 import { TopBar } from "@/components/rc/TopBar";
 import { BannerCarousel } from "@/components/rc/BannerCarousel";
-import { ProductGrid } from "@/components/rc/ProductRail";
 import { SectionHeader } from "@/components/rc/SectionHeader";
 import { banners } from "@/lib/data";
-import { getDealProducts } from "@/lib/deals";
 import { coupons, FREE_DELIVERY_MIN, formatINR } from "@/lib/pricing";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/deals")({
-  head: () => pageHead("My Deals", "Explore all RocksCart offers, coupon codes and discounted vegetables, fruits, pulses, oils and rice."),
+  head: () => pageHead("My Deals", "Explore current RocksCart promotions, coupon codes and delivery offers."),
   component: Deals,
 });
 
 function Deals() {
   const [copied, setCopied] = useState<string | null>(null);
-  const deals = getDealProducts();
   return (
-    <Page>
+    <Page cartBar={false}>
       <TopBar title="My Deals" subtitle="Fresh finds, extra savings" back={false} />
       <div className="space-y-6 pt-2">
         <BannerCarousel banners={banners} />
@@ -55,10 +52,6 @@ function Deals() {
           <Truck className="h-6 w-6 shrink-0" />
           <p className="text-sm"><span className="font-extrabold">FREE delivery</span> on orders above {formatINR(FREE_DELIVERY_MIN)}</p>
         </div>
-        <section>
-          <SectionHeader title="All Product Deals" subtitle={`${deals.length} products with offers or savings`} />
-          <ProductGrid products={deals} />
-        </section>
       </div>
     </Page>
   );
