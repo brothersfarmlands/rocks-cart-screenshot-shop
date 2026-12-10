@@ -57,3 +57,7 @@
 # Other types on the product page
 
 - [x] Show other types of the same item (e.g. tomatoes) on each product page.
+
+# Chatbot
+
+- [x] Chat assistant screen with ready-made answers (orders, delivery, offers, refunds, payments, products), opened from Home, Profile and Help.

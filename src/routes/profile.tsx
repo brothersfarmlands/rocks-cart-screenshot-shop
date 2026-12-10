@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
-  Bell, CreditCard, Heart, HelpCircle, Info, LogOut, MapPin, Moon, Package, Pencil, Share2, ShieldCheck, Sun,
+  Bell, CreditCard, Heart, HelpCircle, Info, LogOut, MapPin, MessageCircle, Moon, Package, Pencil, Share2, ShieldCheck, Sun,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -92,6 +92,7 @@ function Profile() {
         <MenuGroup title="More">
           <ProfileMenuItem icon={Share2} label="Share App" description="Invite friends, earn ₹100" to="/share" badge="₹100" />
           <ProfileMenuItem icon={Info} label="About Us" to="/about" />
+          <ProfileMenuItem icon={MessageCircle} label="Chat with us" description="Instant answers from our assistant" to="/chat" />
           <ProfileMenuItem icon={HelpCircle} label="Help & Support" to="/help" />
         </MenuGroup>
         {user && (

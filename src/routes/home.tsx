@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bell, ChevronDown, Flame, Leaf, Search, Sparkles, Tag, Truck, Zap } from "lucide-react";
+import { Bell, ChevronDown, MessageCircle, Flame, Leaf, Search, Sparkles, Tag, Truck, Zap } from "lucide-react";
 import { BannerCarousel } from "@/components/rc/BannerCarousel";
 import { CategoryTabs } from "@/components/rc/CategoryTabs";
 import { Logo } from "@/components/rc/Logo";
@@ -22,10 +22,10 @@ function Home() {
   return (
     <Page>
       <header className="sticky top-0 z-30 bg-gradient-header px-4 pb-3 pt-3">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
           <Logo variant="icon" className="h-11 w-11" />
           <Link to="/addresses" className="min-w-0">
-            <p className="flex items-center gap-1 font-display text-[15px] font-extrabold text-primary">
+            <p className="flex items-center gap-1 whitespace-nowrap font-display text-sm font-extrabold text-primary">
               <Zap className="h-4 w-4 fill-sun text-sun" /> Delivery in 15 mins
             </p>
             <p className="flex items-center gap-0.5 truncate text-xs text-muted-foreground">
@@ -34,9 +34,12 @@ function Home() {
               <ChevronDown className="h-3.5 w-3.5 shrink-0" />
             </p>
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Link to="/search" search={{ q: "" }} aria-label="Search" className="grid h-10 w-10 place-items-center rounded-full bg-surface text-primary shadow-card">
               <Search className="h-5 w-5" />
+            </Link>
+            <Link to="/chat" aria-label="Chat with us" className="grid h-10 w-10 place-items-center rounded-full bg-surface text-primary shadow-card">
+              <MessageCircle className="h-5 w-5" />
             </Link>
             <Link to="/alerts" aria-label="Notifications" className="relative grid h-10 w-10 place-items-center rounded-full bg-surface text-primary shadow-card">
               <Bell className="h-5 w-5" />

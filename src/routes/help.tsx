@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -10,6 +10,9 @@ export const Route = createFileRoute("/help")({
   head: () => pageHead("Help & Support", "Get help with RocksCart orders, deliveries, refunds and payments."),
   component: Help,
 });
+
+const tile = "flex flex-col items-center gap-2 rounded-2xl bg-card py-4 shadow-card";
+const tileIcon = "grid h-11 w-11 place-items-center rounded-full bg-leaf-soft text-primary";
 
 const faqs = [
   { q: "How fast is delivery?", a: "Most orders arrive within 15 minutes from your nearest RocksCart store." },
@@ -25,13 +28,16 @@ function Help() {
       <TopBar title="Help & Support" fallback="/profile" />
       <div className="space-y-5 px-4">
         <div className="grid grid-cols-3 gap-3">
+          <Link to="/chat" className={tile}>
+            <span className={tileIcon}><MessageCircle className="h-5 w-5" /></span>
+            <span className="text-xs font-bold">Chat</span>
+          </Link>
           {[
-            { icon: MessageCircle, label: "Chat" },
             { icon: Phone, label: "Call us" },
             { icon: Mail, label: "Email" },
           ].map((c) => (
-            <button key={c.label} type="button" onClick={() => toast(`${c.label} support opens here (demo)`)} className="flex flex-col items-center gap-2 rounded-2xl bg-card py-4 shadow-card">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-leaf-soft text-primary"><c.icon className="h-5 w-5" /></span>
+            <button key={c.label} type="button" onClick={() => toast(`${c.label} support opens here (demo)`)} className={tile}>
+              <span className={tileIcon}><c.icon className="h-5 w-5" /></span>
               <span className="text-xs font-bold">{c.label}</span>
             </button>
           ))}

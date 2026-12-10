@@ -15,6 +15,7 @@ import { Route as AddressesRouteImport } from './routes/addresses'
 import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as DealsRouteImport } from './routes/deals'
 import { Route as HelpRouteImport } from './routes/help'
@@ -62,6 +63,11 @@ const CartRoute = CartRouteImport.update({
 const CategoriesRoute = CategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/alerts': typeof AlertsRoute
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
+  '/chat': typeof ChatRoute
   '/checkout': typeof CheckoutRoute
   '/deals': typeof DealsRoute
   '/help': typeof HelpRoute
@@ -188,6 +195,7 @@ export interface FileRoutesByTo {
   '/alerts': typeof AlertsRoute
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
+  '/chat': typeof ChatRoute
   '/checkout': typeof CheckoutRoute
   '/deals': typeof DealsRoute
   '/help': typeof HelpRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/alerts': typeof AlertsRoute
   '/cart': typeof CartRoute
   '/categories': typeof CategoriesRoute
+  '/chat': typeof ChatRoute
   '/checkout': typeof CheckoutRoute
   '/deals': typeof DealsRoute
   '/help': typeof HelpRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/cart'
     | '/categories'
+    | '/chat'
     | '/checkout'
     | '/deals'
     | '/help'
@@ -269,6 +279,7 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/cart'
     | '/categories'
+    | '/chat'
     | '/checkout'
     | '/deals'
     | '/help'
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/cart'
     | '/categories'
+    | '/chat'
     | '/checkout'
     | '/deals'
     | '/help'
@@ -322,6 +334,7 @@ export interface RootRouteChildren {
   AlertsRoute: typeof AlertsRoute
   CartRoute: typeof CartRoute
   CategoriesRoute: typeof CategoriesRoute
+  ChatRoute: typeof ChatRoute
   CheckoutRoute: typeof CheckoutRoute
   DealsRoute: typeof DealsRoute
   HelpRoute: typeof HelpRoute
@@ -384,6 +397,13 @@ declare module '@tanstack/react-router' {
       path: '/categories'
       fullPath: '/categories'
       preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -522,6 +542,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlertsRoute: AlertsRoute,
   CartRoute: CartRoute,
   CategoriesRoute: CategoriesRoute,
+  ChatRoute: ChatRoute,
   CheckoutRoute: CheckoutRoute,
   DealsRoute: DealsRoute,
   HelpRoute: HelpRoute,
