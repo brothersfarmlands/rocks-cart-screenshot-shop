@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ShieldCheck, Smartphone } from "lucide-react";
+import { MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Logo } from "@/components/rc/Logo";
 import { useStore } from "@/lib/store";
 import { pageHead } from "@/lib/seo";
@@ -20,7 +21,7 @@ export function GoogleIcon() {
 
 function Login() {
   const navigate = useNavigate();
-  const { login } = useStore();
+  const { login, prefs, setPref } = useStore();
   const [phone, setPhone] = useState("");
   const valid = /^[6-9]\d{9}$/.test(phone);
 
@@ -58,6 +59,15 @@ function Login() {
             />
           </label>
           {phone.length === 10 && !valid && <p className="text-xs font-semibold text-destructive">Please enter a valid Indian mobile number.</p>}
+          <label className="flex items-center gap-3 rounded-2xl bg-leaf-soft px-4 py-3">
+            <Checkbox
+              checked={prefs.whatsapp}
+              onCheckedChange={(v) => setPref("whatsapp", v === true)}
+              className="h-5 w-5 rounded-md border-leaf data-[state=checked]:border-leaf data-[state=checked]:bg-leaf data-[state=checked]:text-leaf-foreground"
+            />
+            <span className="min-w-0 flex-1 text-sm font-semibold text-primary">Receive order updates and offers on WhatsApp</span>
+            <MessageCircle className="h-5 w-5 shrink-0 text-leaf" />
+          </label>
           <Button type="submit" variant="brand" size="xl" className="w-full" disabled={!valid}>
             Continue
           </Button>

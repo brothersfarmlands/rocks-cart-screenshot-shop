@@ -60,6 +60,8 @@ export interface NotificationPrefs {
   offers: boolean;
   newProducts: boolean;
   promotions: boolean;
+  /** Receive order and offer updates on WhatsApp; chosen on the login screen. */
+  whatsapp: boolean;
 }
 
 export interface User {
@@ -137,7 +139,7 @@ const initialState: PersistedState = {
     { id: "p1", type: "upi", label: "Google Pay UPI", detail: "rahul@okaxis", isDefault: true },
     { id: "p2", type: "card", label: "HDFC Bank Debit Card", detail: "•••• 4821 · Exp 08/28", isDefault: false },
   ],
-  prefs: { orders: true, offers: true, newProducts: false, promotions: false },
+  prefs: { orders: true, offers: true, newProducts: false, promotions: false, whatsapp: true },
 };
 
 const STORAGE_KEY = "rockscart:v1";
@@ -153,7 +155,7 @@ function useStoreState() {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
-        setState({ ...initialState, ...saved, theme: resolveTheme(saved?.theme) });
+        setState({ ...initialState, ...saved, prefs: { ...initialState.prefs, ...saved?.prefs }, theme: resolveTheme(saved?.theme) });
       }
     } catch {
       /* ignore corrupt storage */

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Megaphone, Package, Sparkles, TicketPercent } from "lucide-react";
+import { Megaphone, MessageCircle, Package, Sparkles, TicketPercent } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Page } from "@/components/rc/Page";
 import { TopBar } from "@/components/rc/TopBar";
@@ -16,6 +16,7 @@ const rows: { key: keyof NotificationPrefs; label: string; text: string; icon: t
   { key: "offers", label: "Offers & discounts", text: "Coupons and price drops on your favourites", icon: TicketPercent },
   { key: "newProducts", label: "New products", text: "Seasonal arrivals and fresh launches", icon: Sparkles },
   { key: "promotions", label: "Promotional notifications", text: "Festive sales and campaigns", icon: Megaphone },
+  { key: "whatsapp", label: "WhatsApp notifications", text: "Get order updates and offers on WhatsApp", icon: MessageCircle },
 ];
 
 function Notifications() {

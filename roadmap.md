@@ -49,3 +49,7 @@
 - [x] Product cards and Home category tabs in the reference style.
 - [x] Verify sub-category switching, adding to cart and both themes.
 - [x] Use the user's sub-category names: Seasonal, Leafy & Herbs, Premium & Exotic, plus everyday groups.
+
+# WhatsApp notifications choice
+
+- [x] Checkbox on the login screen (and a switch in Notification Preferences) to receive notifications on WhatsApp; saved choice only, no messages are sent in this prototype.

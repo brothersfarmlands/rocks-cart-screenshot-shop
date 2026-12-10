@@ -39,3 +39,20 @@ describe("Appearance preference", () => {
     expect(JSON.parse(localStorage.getItem("rockscart:v1") ?? "{}").theme).toBe("light");
   });
 });
+
+describe("WhatsApp notifications choice", () => {
+  it("is on by default, also for settings saved before the option existed", async () => {
+    localStorage.setItem("rockscart:v1", JSON.stringify({ prefs: { orders: false, offers: true, newProducts: false, promotions: false } }));
+    const { result } = renderHook(() => useStore(), { wrapper: StoreProvider });
+    await waitFor(() => expect(result.current.prefs.orders).toBe(false));
+    expect(result.current.prefs.whatsapp).toBe(true);
+  });
+
+  it("remembers when the user turns it off", async () => {
+    const first = renderHook(() => useStore(), { wrapper: StoreProvider });
+    act(() => first.result.current.setPref("whatsapp", false));
+    first.unmount();
+    const reopened = renderHook(() => useStore(), { wrapper: StoreProvider });
+    await waitFor(() => expect(reopened.result.current.prefs.whatsapp).toBe(false));
+  });
+});
