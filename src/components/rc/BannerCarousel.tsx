@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Banner } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -138,14 +138,6 @@ export function BannerCarousel({ banners, interval = 4500 }: { banners: Banner[]
             className={cn("h-1.5 rounded-full transition-all", i === index ? "w-6 bg-primary" : "w-1.5 bg-primary/25")}
           />
         ))}
-        <button
-          type="button"
-          aria-label={playing ? "Pause banners" : "Play banners"}
-          onClick={() => setPlaying((p) => !p)}
-          className="ml-2 grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary"
-        >
-          {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-        </button>
       </div>
     </div>
   );
