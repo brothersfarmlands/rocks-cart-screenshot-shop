@@ -27,11 +27,37 @@ describe("bilingual product search", () => {
   });
 });
 
-it("vegetables holds the 57 existing + 14 new veg; the 25 new fruits sit under Fruits", () => {
-  expect(productsByCategory("vegetables")).toHaveLength(71);
+it("vegetables holds 75 products and Fruits holds 40", () => {
+  expect(productsByCategory("vegetables")).toHaveLength(75);
   expect(productsByCategory("fruits")).toHaveLength(40);
   expect(productsByCategory("vegetables").every((p) => p.image)).toBe(true);
   expect(productsByCategory("fruits").every((p) => p.image)).toBe(true);
+});
+
+describe("four additional fresh vegetables", () => {
+  const cases: [string, string, string][] = [
+    ["freshturmeric", "Fresh Turmeric (Hari Haldi)", "Hari Haldi"],
+    ["freshsoybeans", "Fresh Soybeans (Soyabean)", "Soyabean"],
+    ["sproutedchickpeas", "Sprouted Chickpeas (Ankurit Chana)", "Ankurit Chana"],
+    ["sproutedmoong", "Sprouted Moong (Ankurit Moong)", "Ankurit Moong"],
+  ];
+  for (const [id, name, localName] of cases) {
+    it(`adds ${name} once to Vegetables with searchable names and a photo`, () => {
+      const matches = productsByCategory("vegetables").filter((p) => p.id === id);
+      expect(matches).toHaveLength(1);
+      expect(matches[0]?.name).toBe(name);
+      expect(matches[0]?.localName).toBe(localName);
+      expect(matches[0]?.image).toBeTruthy();
+      for (const slug of ["fruits", "pulses", "rice"] as const) {
+        expect(productsByCategory(slug).some((p) => p.id === id)).toBe(false);
+      }
+      expect(top(name)).toContain(name);
+      expect(top(localName)).toContain(name);
+    });
+  }
+  it("provides four distinct vegetable photos", () => {
+    expect(new Set(cases.map(([id]) => getProduct(id)?.image)).size).toBe(4);
+  });
 });
 
 describe("eight additional fruits", () => {

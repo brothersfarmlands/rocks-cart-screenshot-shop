@@ -15,3 +15,8 @@
 
 - [x] Add eight requested fruits with individual photos and searchable alternate names.
 - [x] Verify Fruits placement, search, photo loading, and adding a new fruit to the cart.
+
+# Four additional vegetables
+
+- [x] Add fresh turmeric, fresh soybeans, sprouted chickpeas, and sprouted moong with separate photos.
+- [x] Verify category placement, alternate-name search, photos, and adding to the cart.
