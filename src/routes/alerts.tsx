@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Package, Settings, Sparkles, TicketPercent } from "lucide-react";
+import { Bike, MessageCircle, PackageCheck, Settings, Sparkles, TicketPercent } from "lucide-react";
 import { Page } from "@/components/rc/Page";
 import { TopBar } from "@/components/rc/TopBar";
 import { cn } from "@/lib/utils";
+import { useStore } from "@/lib/store";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/alerts")({
@@ -11,13 +12,14 @@ export const Route = createFileRoute("/alerts")({
 });
 
 const alerts = [
-  { icon: Package, title: "Order #RC10482 is on the way", text: "Ravi will reach you in about 8 minutes.", time: "5 min ago", unread: true, to: "/track/RC10482" },
+  { icon: Bike, title: "Order #RC10482 is out for delivery", text: "Your rider Ravi has picked up your order and will reach you in about 8 minutes.", time: "5 min ago", unread: true, to: "/track/RC10482", orderUpdate: true },
   { icon: TicketPercent, title: "Flat ₹50 off on fresh produce", text: "Use FRESH50 on orders above ₹299. Today only!", time: "2 hrs ago", unread: true, to: "/cart" },
   { icon: Sparkles, title: "Alphonso mangoes are here 🥭", text: "Carbide-free Ratnagiri Hapus, now in stock.", time: "Yesterday", unread: false, to: "/product/mango" },
-  { icon: Package, title: "Order #RC10371 delivered", text: "Rate your experience and help us improve.", time: "4 days ago", unread: false, to: "/orders" },
+  { icon: PackageCheck, title: "Order #RC10371 has been delivered", text: "Delivered to your doorstep. Rate your experience and help us improve.", time: "4 days ago", unread: false, to: "/orders", orderUpdate: true },
 ];
 
 function Alerts() {
+  const { prefs } = useStore();
   return (
     <Page nav={false}>
       <TopBar
@@ -39,7 +41,14 @@ function Alerts() {
                   {a.unread && <span className="h-2 w-2 shrink-0 rounded-full bg-sun" />}
                 </p>
                 <p className="text-xs text-muted-foreground">{a.text}</p>
-                <p className="mt-1 text-[11px] font-semibold text-muted-foreground/80">{a.time}</p>
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-muted-foreground/80">
+                  <span>{a.time}</span>
+                  {a.orderUpdate && prefs.whatsapp && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-leaf-soft px-2 py-0.5 text-primary">
+                      <MessageCircle className="h-3 w-3" /> Also sent on WhatsApp
+                    </span>
+                  )}
+                </p>
               </div>
             </Link>
           </li>
