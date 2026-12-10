@@ -1,10 +1,10 @@
 import vegBanner from "@/assets/banners/veg.webp";
 import fruitBanner from "@/assets/banners/fruit.webp";
-import dalBanner from "@/assets/banners/dal.webp";
+import dalBanner from "@/assets/banners/pulses-oils.webp";
 import riceBanner from "@/assets/banners/rice.webp";
 import vegCat from "@/assets/categories/veg.webp";
 import fruitCat from "@/assets/categories/fruit.webp";
-import dalCat from "@/assets/categories/dal.webp";
+import dalCat from "@/assets/categories/pulses-oils.webp";
 import riceCat from "@/assets/categories/rice.webp";
 
 const productImages = import.meta.glob("../assets/products/*.webp", {
@@ -50,8 +50,8 @@ export const categories: Category[] = [
   },
   {
     slug: "pulses",
-    name: "Pulses",
-    tagline: "Unpolished, protein-rich dals",
+    name: "Pulses & Oils",
+    tagline: "Everyday Nutrition, Naturally Pure",
     image: dalCat,
     banner: dalBanner,
     tone: "leaf",
@@ -258,6 +258,27 @@ const newPulses: Product[] = [
     "Rajasthan", "9 months", "Whole green gram with skins intact – perfect for sprouting, moong curry, khichdi and hearty salads."),
 ];
 
+// Edible oils sit in the same "pulses" category, which is shown as "Pulses & Oils".
+const oilKeywords = ["oil", "tel", "cooking oil", "edible oil", "oils"];
+const newOils: Product[] = [
+  pantryItem("sesameoil", "Sesame Oil (Til Oil)", "Til Oil", "pulses",
+    [pcs("500 ml", 165, 195), pcs("1 L", 320, 380)],
+    ["til", "til oil", "til ka tel", "sesame", "gingelly oil", ...oilKeywords],
+    "Gujarat", "12 months", "Golden sesame oil with a nutty aroma for tadka, pickles and traditional cooking. Contains sesame."),
+  pantryItem("mustardoil", "Mustard Oil (Sarso Oil)", "Sarso Oil", "pulses",
+    [pcs("500 ml", 95, 115), pcs("1 L", 185, 220)],
+    ["sarso", "sarson", "sarso oil", "sarson ka tel", "mustard", "kachi ghani", ...oilKeywords],
+    "Rajasthan", "12 months", "Pungent golden-yellow mustard oil for sabzi, fish curries and achaar. Contains mustard.", 4.6),
+  pantryItem("groundnutoil", "Groundnut Oil (Moongfali Oil)", "Moongfali Oil", "pulses",
+    [pcs("500 ml", 125, 150), pcs("1 L", 240, 285)],
+    ["moongfali", "moongphali", "mungfali", "moongfali oil", "groundnut", "peanut oil", ...oilKeywords],
+    "Gujarat", "12 months", "Clear groundnut oil with a mild, nutty taste for frying and everyday cooking. Contains peanuts."),
+  pantryItem("sunfloweroil", "Sunflower Oil (Surajmukhi Oil)", "Surajmukhi Oil", "pulses",
+    [pcs("500 ml", 85, 100), pcs("1 L", 160, 190)],
+    ["surajmukhi", "surajmukhi oil", "sunflower", "suryamukhi", ...oilKeywords],
+    "Karnataka", "12 months", "Light golden sunflower oil for everyday frying, sautéing and baking."),
+];
+
 const newRice: Product[] = [
   pantryItem("everydaybasmati", "Everyday Basmati Rice", "Rozana Basmati Chawal", "rice",
     [pcs("1 kg", 89, 110), pcs("5 kg", 425, 525), pcs("10 kg", 829, 1040)],
@@ -441,6 +462,8 @@ export const products: Product[] = [
     description: "Plump, deep-red kidney beans that cook soft and creamy – made for Sunday rajma-chawal.",
   },
   ...newPulses,
+  // Oils (shown in the Pulses & Oils category)
+  ...newOils,
   // Rice
   ...newRice,
 ];
@@ -496,7 +519,7 @@ export const banners: Banner[] = [
     cta: "Shop Now", image: fruitBanner, category: "fruits", tone: "sun",
   },
   {
-    id: "b3", label: "BUY 2 SAVE ₹40", title: "Unpolished dals\nfor every kitchen", subtitle: "Protein-rich & double sorted",
+    id: "b3", label: "DALS + 4 OILS", title: "Pulses & Oils", subtitle: "Everyday Nutrition, Naturally Pure",
     cta: "Shop Now", image: dalBanner, category: "pulses", tone: "leaf",
   },
   {

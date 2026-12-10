@@ -145,9 +145,10 @@ describe("new pulses and the separate Rice category", () => {
     expect(top("sabut")).toContain("Moong Sabut (Whole Green Gram)");
   });
 
-  it("adds five pulses only to Pulses and three rice products only to Rice", () => {
+  it("keeps 11 pulses plus 4 oils in Pulses & Oils and three rice products only in Rice", () => {
     expect(categories.map((c) => c.slug)).toContain("rice");
-    expect(productsByCategory("pulses")).toHaveLength(11);
+    expect(productsByCategory("pulses")).toHaveLength(15);
+    expect(productsByCategory("pulses").filter((p) => !/oil/i.test(p.name))).toHaveLength(11);
     expect(productsByCategory("rice")).toHaveLength(3);
     expect(productsByCategory("pulses").every((p) => p.image)).toBe(true);
     expect(productsByCategory("rice").every((p) => p.image)).toBe(true);
@@ -163,6 +164,37 @@ describe("new pulses and the separate Rice category", () => {
     for (const id of ["everydaybasmati", "superbasmati", "premiumbasmati"]) {
       expect(getProduct(id)?.variants.map((v) => v.label)).toEqual(["1 kg", "5 kg", "10 kg"]);
     }
+  });
+});
+
+describe("Pulses & Oils category", () => {
+  const oils: [string, string, string][] = [
+    ["sesameoil", "Sesame Oil (Til Oil)", "Til Oil"],
+    ["mustardoil", "Mustard Oil (Sarso Oil)", "Sarso Oil"],
+    ["groundnutoil", "Groundnut Oil (Moongfali Oil)", "Moongfali Oil"],
+    ["sunfloweroil", "Sunflower Oil (Surajmukhi Oil)", "Surajmukhi Oil"],
+  ];
+  it("renames the Pulses category to Pulses & Oils without changing its address", () => {
+    const c = categories.find((x) => x.slug === "pulses");
+    expect(c?.name).toBe("Pulses & Oils");
+    expect(c?.tagline).toBe("Everyday Nutrition, Naturally Pure");
+    expect(categories.map((x) => x.name)).toEqual(["Vegetables", "Fruits", "Pulses & Oils", "Rice"]);
+  });
+  for (const [id, name, localName] of oils) {
+    it(`adds ${name} once, only in Pulses & Oils, searchable by both names`, () => {
+      const matches = productsByCategory("pulses").filter((p) => p.id === id);
+      expect(matches).toHaveLength(1);
+      expect(matches[0]?.name).toBe(name);
+      expect(matches[0]?.image).toBeTruthy();
+      for (const slug of ["vegetables", "fruits", "rice"] as const) {
+        expect(productsByCategory(slug).some((p) => p.id === id)).toBe(false);
+      }
+      expect(top(localName)).toContain(name);
+      expect(top(name.split(" (")[0]!)).toContain(name);
+    });
+  }
+  it("gives each oil its own photo", () => {
+    expect(new Set(oils.map(([id]) => getProduct(id)?.image)).size).toBe(4);
   });
 });
 

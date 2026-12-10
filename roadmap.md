@@ -20,3 +20,9 @@
 
 - [x] Add fresh turmeric, fresh soybeans, sprouted chickpeas, and sprouted moong with separate photos.
 - [x] Verify category placement, alternate-name search, photos, and adding to the cart.
+
+# Pulses & Oils
+
+- [x] Rename Pulses to Pulses & Oils, with a new category photo and banner.
+- [x] Add four edible oils with individual photos; keep the 11 pulses.
+- [x] Verify names, photos, cart and wishlist on phone and desktop widths.

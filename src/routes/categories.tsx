@@ -7,7 +7,7 @@ import { categories } from "@/lib/data";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/categories")({
-  head: () => pageHead("Categories", "Browse RocksCart categories: fresh vegetables, fresh fruits, pulses and rice."),
+  head: () => pageHead("Categories", "Browse RocksCart categories: fresh vegetables, fresh fruits, pulses & oils and rice."),
   component: Categories,
 });
 

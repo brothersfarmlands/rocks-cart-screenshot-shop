@@ -9,6 +9,12 @@ describe("home banner slider", () => {
     expect(rice?.title).toMatch(/basmati/i);
   });
 
+  it("has a Pulses & Oils banner with the requested heading and tagline", () => {
+    const b = banners.find((x) => x.category === "pulses");
+    expect(b?.title).toBe("Pulses & Oils");
+    expect(b?.subtitle).toBe("Everyday Nutrition, Naturally Pure");
+  });
+
   it("keeps one banner per category with a unique id and an image", () => {
     const ids = banners.map((b) => b.id);
     expect(new Set(ids).size).toBe(ids.length);
