@@ -31,3 +31,8 @@
 
 - [x] Add a saved light/dark choice in Profile with global dark appearance.
 - [x] Verify the light default, theme switching, and persistence across pages and reloads.
+
+# My Deals tab
+
+- [x] Replace the bottom Wishlist tab with My Deals while preserving Profile access to Wishlist.
+- [x] Show existing promotions, coupons and all discounted products, and verify navigation and shopping in both themes.

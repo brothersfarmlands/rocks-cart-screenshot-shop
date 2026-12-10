@@ -1,19 +1,17 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Heart, Home, LayoutGrid, Package, User } from "lucide-react";
+import { Tag, Home, LayoutGrid, Package, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useStore } from "@/lib/store";
 
 const items = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/categories", label: "Categories", icon: LayoutGrid },
-  { to: "/wishlist", label: "Wishlist", icon: Heart },
+  { to: "/deals", label: "My Deals", icon: Tag },
   { to: "/orders", label: "Orders", icon: Package },
   { to: "/profile", label: "Profile", icon: User },
 ] as const;
 
 export function BottomNav() {
   const { pathname } = useLocation();
-  const { wishlist } = useStore();
   return (
     <nav
       aria-label="Main"
@@ -34,11 +32,6 @@ export function BottomNav() {
                 {active && <span className="absolute top-0 h-1 w-8 rounded-b-full bg-leaf" />}
                 <span className="relative">
                   <Icon className={cn("h-[22px] w-[22px]", active && "fill-leaf-soft")} strokeWidth={active ? 2.4 : 2} />
-                  {to === "/wishlist" && wishlist.length > 0 && (
-                    <span className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-sun px-1 text-[9px] font-extrabold text-sun-foreground">
-                      {wishlist.length}
-                    </span>
-                  )}
                 </span>
                 {label}
               </Link>
