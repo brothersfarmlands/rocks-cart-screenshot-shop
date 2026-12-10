@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
-  Bell, CreditCard, Heart, HelpCircle, Info, LogOut, MapPin, Package, Pencil, Share2, ShieldCheck,
+  Bell, CreditCard, Heart, HelpCircle, Info, LogOut, MapPin, Moon, Package, Pencil, Share2, ShieldCheck, Sun,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/profile")({
 
 function Profile() {
   const navigate = useNavigate();
-  const { user, orders, wishlist, addresses, payments, logout, updateUser } = useStore();
+  const { user, orders, wishlist, addresses, payments, logout, updateUser, theme, setTheme } = useStore();
   const [editOpen, setEditOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -75,6 +75,17 @@ function Profile() {
           <ProfileMenuItem icon={CreditCard} label="Payment Settings" description={`${payments.length} saved methods`} to="/payments" />
         </MenuGroup>
         <MenuGroup title="Settings">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <span className="text-sm font-bold text-foreground">Appearance</span>
+            <div role="group" aria-label="Appearance" className="flex gap-1 rounded-lg bg-muted p-1">
+              <Button type="button" size="sm" variant={theme === "light" ? "default" : "ghost"} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
+                <Sun aria-hidden="true" /> Light
+              </Button>
+              <Button type="button" size="sm" variant={theme === "dark" ? "default" : "ghost"} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
+                <Moon aria-hidden="true" /> Dark
+              </Button>
+            </div>
+          </div>
           <ProfileMenuItem icon={Bell} label="Notification Preferences" to="/notifications" />
           <ProfileMenuItem icon={ShieldCheck} label="Account Privacy" to="/privacy" />
         </MenuGroup>

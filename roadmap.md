@@ -26,3 +26,8 @@
 - [x] Rename Pulses to Pulses & Oils, with a new category photo and banner.
 - [x] Add four edible oils with individual photos; keep the 11 pulses.
 - [x] Verify names, photos, cart and wishlist on phone and desktop widths.
+
+# Theme choice
+
+- [x] Add a saved light/dark choice in Profile with global dark appearance.
+- [x] Verify the light default, theme switching, and persistence across pages and reloads.

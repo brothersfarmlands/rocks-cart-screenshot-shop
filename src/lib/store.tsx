@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getProduct } from "./data";
 import { computeBill, findCoupon, type Coupon } from "./pricing";
+import { resolveTheme, type Theme } from "./theme";
 
 export interface CartItem {
   productId: string;
@@ -68,6 +69,7 @@ export interface User {
 }
 
 interface PersistedState {
+  theme: Theme;
   user: User | null;
   cart: CartItem[];
   wishlist: string[];
@@ -87,6 +89,7 @@ const daysAgo = (d: number, h = 10) => {
 };
 
 const initialState: PersistedState = {
+  theme: "light",
   user: null,
   cart: [],
   wishlist: ["mango", "rajma", "pomegranate"],
@@ -148,7 +151,10 @@ function useStoreState() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) setState({ ...initialState, ...JSON.parse(raw) });
+      if (raw) {
+        const saved = JSON.parse(raw);
+        setState({ ...initialState, ...saved, theme: resolveTheme(saved?.theme) });
+      }
     } catch {
       /* ignore corrupt storage */
     }
@@ -157,8 +163,17 @@ function useStoreState() {
 
   useEffect(() => {
     if (!hydrated.current) return;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      /* Preferences still work when browser storage is unavailable. */
+    }
   }, [state]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", state.theme === "dark");
+    document.documentElement.style.colorScheme = state.theme;
+  }, [state.theme]);
 
   const update = useCallback((fn: (s: PersistedState) => PersistedState) => setState(fn), []);
 
@@ -290,6 +305,7 @@ function useStoreState() {
       update((s) => ({ ...s, payments: s.payments.map((p) => ({ ...p, isDefault: p.id === id })) })),
 
     // Preferences & account
+    setTheme: (theme: Theme) => update((s) => ({ ...s, theme })),
     setPref: (key: keyof NotificationPrefs, value: boolean) => update((s) => ({ ...s, prefs: { ...s.prefs, [key]: value } })),
     login: (phone: string) =>
       update((s) => ({ ...s, user: { name: s.user?.name ?? "Rahul Aggarwal", phone, email: s.user?.email ?? "rahul@example.com" } })),

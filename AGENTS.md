@@ -36,3 +36,4 @@ use the editor.
 - Reusable UI pieces live in `src/components/rc/`; screens compose them so the design maps cleanly onto a later Flutter build.
 - The app renders inside a 430px phone-width column (`AppFrame`); fixed bars use `max-w-[430px]` centred so desktop reviewers see the true mobile layout.
 - Product image lookup supports CDN asset pointers alongside existing bundled WebP files so catalogue additions do not require migrating older photos.
+- Appearance uses the StoreProvider's persisted theme and global semantic token overrides; apply the document theme after hydration so all screens share one preference without SSR mismatches.

@@ -6,7 +6,7 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* RocksCart design system — colours follow the brand logo palette. */
 
@@ -53,6 +53,8 @@
   --color-cream: var(--cream);
   --color-surface: var(--surface);
   --color-backdrop: var(--backdrop);
+  --color-banner-on-brand: var(--banner-on-brand);
+  --color-banner-on-light: var(--banner-on-light);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -107,6 +109,8 @@
   --cream: oklch(0.983 0.011 106.6);
   --surface: oklch(1 0 0);
   --backdrop: oklch(0.93 0.025 134);
+  --banner-on-brand: oklch(0.99 0.006 106.6);
+  --banner-on-light: oklch(0.353 0.067 162.9);
 
   --gradient-brand: linear-gradient(150deg, oklch(0.425 0.081 161.3) 0%, oklch(0.353 0.067 162.9) 55%, oklch(0.289 0.052 164.3) 100%);
   --gradient-sun: linear-gradient(135deg, oklch(0.86 0.16 85) 0%, oklch(0.818 0.169 77.7) 100%);
@@ -130,6 +134,41 @@
   --sidebar-accent-foreground: oklch(0.353 0.067 162.9);
   --sidebar-border: oklch(0.925 0.013 106.7);
   --sidebar-ring: oklch(0.661 0.148 137.5);
+}
+
+.dark {
+  --background: oklch(0.19 0.012 145);
+  --foreground: oklch(0.94 0.012 106);
+  --card: oklch(0.24 0.015 145);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.79 0.13 142);
+  --primary-foreground: oklch(0.19 0.03 145);
+  --primary-deep: oklch(0.72 0.13 142);
+  --secondary: oklch(0.29 0.03 145);
+  --secondary-foreground: var(--primary);
+  --muted: oklch(0.28 0.012 145);
+  --muted-foreground: oklch(0.73 0.012 106);
+  --accent: var(--secondary);
+  --accent-foreground: var(--primary);
+  --destructive: oklch(0.74 0.16 23);
+  --destructive-foreground: oklch(0.19 0.015 23);
+  --border: oklch(0.35 0.018 145);
+  --input: oklch(0.42 0.02 145);
+  --ring: var(--primary);
+  --leaf: oklch(0.78 0.14 137.5);
+  --leaf-foreground: var(--primary-foreground);
+  --leaf-soft: var(--secondary);
+  --sun-soft: oklch(0.3 0.035 90);
+  --cream: var(--background);
+  --surface: var(--card);
+  --backdrop: oklch(0.14 0.008 145);
+  --gradient-brand: linear-gradient(150deg, oklch(0.83 0.12 142), oklch(0.72 0.13 142));
+  --gradient-header: linear-gradient(180deg, var(--secondary), var(--background));
+  --shadow-card-value: 0 2px 10px oklch(0.1 0.01 145 / 0.25);
+  --shadow-float-value: 0 12px 32px -10px oklch(0.1 0.01 145 / 0.65);
+  --shadow-frame-value: 0 30px 80px -30px oklch(0.1 0.01 145 / 0.65);
 }
 
 @layer base {

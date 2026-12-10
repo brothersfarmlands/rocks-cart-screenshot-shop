@@ -6,9 +6,9 @@ import type { Banner } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const tone: Record<Banner["tone"], { wrap: string; label: string; cta: string; text: string }> = {
-  brand: { wrap: "bg-primary", label: "bg-sun text-sun-foreground", cta: "bg-sun text-sun-foreground", text: "text-primary-foreground" },
+  brand: { wrap: "bg-primary", label: "bg-sun text-sun-foreground", cta: "bg-sun text-sun-foreground", text: "text-banner-on-brand" },
   sun: { wrap: "bg-sun", label: "bg-primary text-primary-foreground", cta: "bg-primary text-primary-foreground", text: "text-sun-foreground" },
-  leaf: { wrap: "bg-leaf-soft", label: "bg-primary text-primary-foreground", cta: "bg-primary text-primary-foreground", text: "text-primary" },
+  leaf: { wrap: "bg-leaf-soft", label: "bg-primary text-primary-foreground", cta: "bg-primary text-primary-foreground", text: "text-banner-on-light" },
 };
 
 export function PromoBanner({ banner }: { banner: Banner }) {
