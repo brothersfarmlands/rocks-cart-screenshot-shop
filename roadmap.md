@@ -37,3 +37,8 @@
 - [x] Replace the bottom Wishlist tab with My Deals while preserving Profile access to Wishlist.
 - [x] Show existing promotions, coupons and delivery offers only, without product listings or a cart bar.
 - [x] Verify the offers-only page and coupon copying in both themes.
+
+# Banner video
+
+- [x] Add a video slide to the banner slider on Home and My Deals, with sound and pause controls.
+- [ ] Use a dummy clip for now; swap in the customer's real video when they provide it.

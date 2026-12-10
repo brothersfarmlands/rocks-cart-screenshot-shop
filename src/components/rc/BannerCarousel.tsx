@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowRight } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Banner } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -32,34 +32,103 @@ export function PromoBanner({ banner }: { banner: Banner }) {
   );
 }
 
+/** Full-width video slide: plays muted while it is the visible slide, then hands back to the slider. */
+export function VideoBanner({
+  banner,
+  selected,
+  playing,
+  onEnded,
+}: {
+  banner: Banner;
+  selected: boolean;
+  playing: boolean;
+  onEnded: () => void;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (!selected) {
+      video.pause();
+      video.currentTime = 0;
+    } else if (playing) {
+      void video.play()?.catch(() => undefined);
+    } else {
+      video.pause();
+    }
+  }, [selected, playing]);
+
+  return (
+    <div className={cn("relative h-44 overflow-hidden rounded-3xl", tone[banner.tone].wrap)}>
+      <video
+        ref={ref}
+        src={banner.video}
+        poster={banner.image}
+        muted={muted}
+        playsInline
+        preload="metadata"
+        aria-label={banner.title}
+        onEnded={onEnded}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <button
+        type="button"
+        aria-label={muted ? "Turn video sound on" : "Turn video sound off"}
+        onClick={() => setMuted((m) => !m)}
+        className="absolute bottom-3 right-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white"
+      >
+        {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+      </button>
+    </div>
+  );
+}
+
 export function BannerCarousel({ banners, interval = 4500 }: { banners: Banner[]; interval?: number }) {
   const [ref, api] = useEmblaCarousel({ loop: true, align: "center" });
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
   const onSelect = useCallback(() => api && setIndex(api.selectedScrollSnap()), [api]);
+
+  // Decided after mount: the server cannot read the visitor's motion setting.
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
 
   useEffect(() => {
     if (!api) return;
     api.on("select", onSelect);
-    const t = window.setInterval(() => api.scrollNext(), interval);
     return () => {
-      window.clearInterval(t);
       api.off("select", onSelect);
     };
-  }, [api, interval, onSelect]);
+  }, [api, onSelect]);
+
+  // Picture slides advance on a timer; a video slide advances when the video ends.
+  const currentIsVideo = Boolean(banners[index]?.video);
+  useEffect(() => {
+    if (!api || !playing || currentIsVideo) return;
+    const t = window.setTimeout(() => api.scrollNext(), interval);
+    return () => window.clearTimeout(t);
+  }, [api, playing, currentIsVideo, index, interval]);
 
   return (
     <div>
       <div ref={ref} className="overflow-hidden px-4">
         <div className="flex gap-3">
-          {banners.map((b) => (
+          {banners.map((b, i) => (
             <div key={b.id} className="min-w-0 flex-[0_0_100%]">
-              <PromoBanner banner={b} />
+              {b.video ? (
+                <VideoBanner banner={b} selected={i === index} playing={playing} onEnded={() => api?.scrollNext()} />
+              ) : (
+                <PromoBanner banner={b} />
+              )}
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-3 flex justify-center gap-1.5">
+      <div className="mt-3 flex items-center justify-center gap-1.5">
         {banners.map((b, i) => (
           <button
             key={b.id}
@@ -69,6 +138,14 @@ export function BannerCarousel({ banners, interval = 4500 }: { banners: Banner[]
             className={cn("h-1.5 rounded-full transition-all", i === index ? "w-6 bg-primary" : "w-1.5 bg-primary/25")}
           />
         ))}
+        <button
+          type="button"
+          aria-label={playing ? "Pause banners" : "Play banners"}
+          onClick={() => setPlaying((p) => !p)}
+          className="ml-2 grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary"
+        >
+          {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+        </button>
       </div>
     </div>
   );

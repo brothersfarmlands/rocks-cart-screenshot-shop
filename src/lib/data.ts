@@ -2,6 +2,8 @@ import vegBanner from "@/assets/banners/veg.webp";
 import fruitBanner from "@/assets/banners/fruit.webp";
 import dalBanner from "@/assets/banners/pulses-oils.webp";
 import riceBanner from "@/assets/banners/rice.webp";
+import promoVideo from "@/assets/banners/promo.mp4";
+import promoPoster from "@/assets/banners/promo-poster.webp";
 import vegCat from "@/assets/categories/veg.webp";
 import fruitCat from "@/assets/categories/fruit.webp";
 import dalCat from "@/assets/categories/pulses-oils.webp";
@@ -506,10 +508,16 @@ export interface Banner {
   image: string;
   category: CategorySlug;
   tone: "brand" | "sun" | "leaf";
+  /** When set, the slide plays this video full-width; `image` is its still frame and `title` its spoken label. */
+  video?: string;
 }
 
 // Configurable promotional banners for the home carousel.
 export const banners: Banner[] = [
+  {
+    id: "v1", label: "VIDEO", title: "RocksCart fresh picks video", subtitle: "", cta: "",
+    image: promoPoster, category: "vegetables", tone: "brand", video: promoVideo,
+  },
   {
     id: "b1", label: "FLAT 20% OFF", title: "Fresh veggies,\npicked at dawn", subtitle: "Delivered in 15 minutes",
     cta: "Shop Now", image: vegBanner, category: "vegetables", tone: "brand",

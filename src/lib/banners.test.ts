@@ -21,6 +21,13 @@ describe("home banner slider", () => {
     for (const b of banners) {
       expect(b.image).toMatch(/^\/|^data:|^https?:/);
     }
-    expect(banners.map((b) => b.category)).toEqual(["vegetables", "fruits", "pulses", "rice"]);
+    expect(banners.filter((b) => !b.video).map((b) => b.category)).toEqual(["vegetables", "fruits", "pulses", "rice"]);
+  });
+
+  it("opens with one video banner that has a still frame", () => {
+    const videos = banners.filter((b) => b.video);
+    expect(videos).toHaveLength(1);
+    expect(banners[0]?.video).toMatch(/\.mp4/);
+    expect(banners[0]?.image).toBeTruthy();
   });
 });

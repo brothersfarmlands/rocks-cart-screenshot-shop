@@ -38,3 +38,4 @@ use the editor.
 - Product image lookup supports CDN asset pointers alongside existing bundled WebP files so catalogue additions do not require migrating older photos.
 - Appearance uses the StoreProvider's persisted theme and global semantic token overrides; apply the document theme after hydration so all screens share one preference without SSR mismatches.
 - The deals screen reuses promotional banners from data.ts and coupons and delivery terms from pricing.ts to avoid duplicating offer data.
+- A banner with a `video` field in data.ts renders as a video slide in `BannerCarousel`; the slider waits for the video to end before advancing, so swapping the clip needs no component change.
