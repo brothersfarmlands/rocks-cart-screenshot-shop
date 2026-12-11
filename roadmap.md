@@ -70,3 +70,9 @@
 
 - [x] Full Flutter app (Android + iPhone) for every screen with the same sample data, delivered as a ZIP in Files.
 - [ ] Build and run it on a real Android phone and iPhone – needs the user's or their developer's computer (iPhone needs a Mac).
+
+# Self-hosted database design
+
+- [x] Design the PostgreSQL schema for customer accounts, catalogue, stock, orders, payments, Super Admin/Rider assignments, delivery photos and notification jobs.
+- [x] Validate the schema and reference seed with executable PostgreSQL-engine tests.
+- [x] Deliver the standalone SQL, design/security documentation and tests as a downloadable ZIP, without connecting Cloud or changing the UI app.

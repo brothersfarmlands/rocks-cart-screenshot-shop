@@ -43,3 +43,4 @@ use the editor.
 - "More types of X" on the product page comes from the explicit groups in `src/lib/varieties.ts`, not name matching, so unrelated items with similar names are never mixed.
 - Chat assistant replies come only from the rule-based `botReply` in `src/lib/chatbot.ts`, built from pricing.ts, data.ts search and the store's orders, so answers never drift from the screens and no live service is needed.
 - Add-to-order mode is the store's `addToOrderId`; its time window and free-delivery rule live in pricing.ts (`canAddItems`, `computeBill`'s `freeDelivery`) and `placeOrder` merges the cart into that order, so screens never special-case totals.
+- Keep standalone database-design deliverables outside this UI application's runtime; their PostgreSQL schema uses a dedicated namespace and separate migration/API access so the reference app stays independent of deployment credentials.
