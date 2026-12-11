@@ -76,3 +76,11 @@
 - [x] Design the PostgreSQL schema for customer accounts, catalogue, stock, orders, payments, Super Admin/Rider assignments, delivery photos and notification jobs.
 - [x] Validate the schema and reference seed with executable PostgreSQL-engine tests.
 - [x] Deliver the standalone SQL, design/security documentation and tests as a downloadable ZIP, without connecting Cloud or changing the UI app.
+
+# Self-hosted backend API
+
+- [x] Node.js (NestJS) API on the PostgreSQL design: customer OTP sign-in, catalogue, account, checkout, add-items window, stock with per-product low-stock alerts, Super Admin and Rider endpoints, photo-only delivery, order updates queue; 46 API tests on real PostgreSQL; delivered as a ZIP in Files.
+- [ ] Super Admin / Rider mobile-friendly portal screens – next stage, waits on the user saying to start.
+- [ ] Connect the Flutter app to the API (replace sample data) – waits on the user saying to start.
+- [ ] Online payment gateway and SMS / WhatsApp / push provider relays – need the user's provider accounts.
+- [ ] User to confirm: should adding items close once the order is out for delivery?
