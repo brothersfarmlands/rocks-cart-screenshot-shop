@@ -45,3 +45,4 @@ use the editor.
 - Add-to-order mode is the store's `addToOrderId`; its time window and free-delivery rule live in pricing.ts (`canAddItems`, `computeBill`'s `freeDelivery`) and `placeOrder` merges the cart into that order, so screens never special-case totals.
 - Keep standalone database-design deliverables outside this UI application's runtime; their PostgreSQL schema uses a dedicated namespace and separate migration/API access so the reference app stays independent of deployment credentials.
 - The self-hosted backend API is a separate deliverable built and tested outside this project (never under `src/`), so the UI reference keeps no server code or credentials.
+- Keep the public website and staff portal as a separate Vite/TanStack Router source ZIP, consuming the existing backend API, so this UI reference stays unchanged.

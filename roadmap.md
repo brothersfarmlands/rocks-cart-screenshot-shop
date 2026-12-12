@@ -81,7 +81,7 @@
 
 - [x] Node.js (NestJS) API on the PostgreSQL design: customer OTP sign-in, catalogue, account, checkout, add-items window, stock with per-product low-stock alerts, Super Admin and Rider endpoints, photo-only delivery, order updates queue; 46 API tests on real PostgreSQL; delivered as a ZIP in Files.
 - [x] Backend v1.1 (RocksCart-Backend-API-v2.zip): the Super Admin manages everything without a developer – categories and sub-categories, deletes for unused items, chat answers, variety groups, pages, customer detail, history of changes, sales report; 61 API tests.
-- [ ] Separate website at `/` and Super Admin / Rider mobile-friendly portal under `/admin`: finish source, verify against the v2 backend and deliver a ZIP.
+- [x] Separate website at `/` and Super Admin / Rider mobile-friendly portal under `/admin`: delivered RocksCart-Website-Portal-v1.zip; 12 unit tests and real API workflows passed, layouts checked at 320/390/1280px. App-store links await published listings; hosting remains external.
 - [ ] Connect the Flutter app to the API (replace sample data) – waits on the user saying to start.
 - [ ] Online payment gateway and SMS / WhatsApp / push provider relays – need the user's provider accounts.
 - [ ] User to confirm: should adding items close once the order is out for delivery?
